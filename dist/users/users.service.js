@@ -9,6 +9,38 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.UsersService = void 0;
 const common_1 = require("@nestjs/common");
 let UsersService = class UsersService {
+    users = [
+        {
+            id: 1,
+            name: 'John Doe',
+            email: 'johndoe@gmail.com',
+            role: 'ADMIN'
+        },
+        {
+            id: 2,
+            name: 'Johnny',
+            email: 'johnny@gmail.com',
+            role: 'HR'
+        },
+        {
+            id: 3,
+            name: 'David',
+            email: 'david@gmail.com',
+            role: 'QA'
+        },
+        {
+            id: 4,
+            name: 'Michael',
+            email: 'michael@gmail.com',
+            role: 'HR'
+        }
+    ];
+    findAll(role) {
+        if (role) {
+            return this.users.filter(user => user.role === role);
+        }
+        return this.users;
+    }
 };
 exports.UsersService = UsersService;
 exports.UsersService = UsersService = __decorate([

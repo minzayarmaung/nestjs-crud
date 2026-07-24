@@ -1,7 +1,12 @@
-import {Body, Controller, Get, Param, Post} from '@nestjs/common';
+import {Body, Controller, Get, Param, Post, Query} from '@nestjs/common';
+import {UsersService} from "./users.service";
 
 @Controller('users')
 export class UsersController {
+
+    constructor(private readonly usersService: UsersService) {
+        this.usersService = usersService
+    }
 
     @Get('interns')
     findInterns(){
@@ -9,8 +14,8 @@ export class UsersController {
     }
 
     @Get()
-    findAll() {
-        return [];
+    findAll(@Query('role') role?: 'ADMIN' | 'HR' | 'QA') {
+        return this.usersService.findAll(role);
     }
 
     @Get(':id')
