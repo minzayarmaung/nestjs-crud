@@ -39,4 +39,11 @@ export class UsersService {
         return this.users;
     }
 
+    findOne(id: number){
+        if(id != null){
+            return this.users.filter(user => user.id === id);
+        }
+        return null;
+    }
+
 }
