@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import {Injectable, NotFoundException} from '@nestjs/common';
 import {CreateUserDto} from "./dto/create-user.dto";
 import {UpdateUserDto} from "./dto/update-user.dto";
 
@@ -42,8 +42,12 @@ export class UsersService {
     }
 
     findOne(id: number){
+        console.log(id);
         if(id != null){
-            return this.users.filter(user => user.id === id);
+            this.users = this.users.filter(user => user.id === id);
+            if(this.users.length == 0){
+                throw new NotFoundException("User Not Found");
+            }
         }
         return null;
     }

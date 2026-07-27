@@ -8,12 +8,7 @@ export declare class UsersService {
         email: string;
         role: string;
     }[];
-    findOne(id: number): {
-        id: number;
-        name: string;
-        email: string;
-        role: string;
-    }[] | null;
+    findOne(id: number): null;
     delete(id: number): string;
     create(createUserDto: CreateUserDto): void;
     update(id: number, updateUserDto: UpdateUserDto): void;

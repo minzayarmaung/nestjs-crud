@@ -11,12 +11,7 @@ export declare class UsersController {
         email: string;
         role: string;
     }[];
-    findOne(id: number): {
-        id: number;
-        name: string;
-        email: string;
-        role: string;
-    }[] | null;
+    findOne(id: number): null;
     create(createUserDto: CreateUserDto): void;
     update(id: number, updateUserDto: UpdateUserDto): void;
     delete(id: number): string;

@@ -42,8 +42,12 @@ let UsersService = class UsersService {
         return this.users;
     }
     findOne(id) {
+        console.log(id);
         if (id != null) {
-            return this.users.filter(user => user.id === id);
+            this.users = this.users.filter(user => user.id === id);
+            if (this.users.length == 0) {
+                throw new common_1.NotFoundException("User Not Found");
+            }
         }
         return null;
     }
