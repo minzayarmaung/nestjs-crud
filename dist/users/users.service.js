@@ -41,6 +41,23 @@ let UsersService = class UsersService {
         }
         return this.users;
     }
+    findOne(id) {
+        if (id != null) {
+            return this.users.filter(user => user.id === id);
+        }
+        return null;
+    }
+    delete(id) {
+        return 'User with id ' + id + ' has been deleted successfully.';
+    }
+    create(createUserDto) {
+        if (createUserDto != null) {
+        }
+    }
+    update(id, updateUserDto) {
+        if (id != null) {
+        }
+    }
 };
 exports.UsersService = UsersService;
 exports.UsersService = UsersService = __decorate([

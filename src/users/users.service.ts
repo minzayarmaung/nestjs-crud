@@ -1,4 +1,6 @@
 import { Injectable } from '@nestjs/common';
+import {CreateUserDto} from "./dto/create-user.dto";
+import {UpdateUserDto} from "./dto/update-user.dto";
 
 @Injectable()
 export class UsersService {
@@ -44,6 +46,22 @@ export class UsersService {
             return this.users.filter(user => user.id === id);
         }
         return null;
+    }
+
+    delete(id: number){
+        return 'User with id ' + id + ' has been deleted successfully.';
+    }
+
+    create(createUserDto: CreateUserDto){
+        if(createUserDto != null){
+
+        }
+    }
+
+    update(id: number, updateUserDto: UpdateUserDto){
+        if(id != null){
+
+        }
     }
 
 }
